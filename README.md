@@ -49,7 +49,7 @@ the installed package must be updated separately.
 
 The supplied Claude `advance-reasoning-chain.skill` archive was inspected. It is a ZIP containing
 `advance-reasoning-chain/SKILL.md`, and its extracted skill matches the canonical file
-(byte count: **8096**, SHA-256: `f56bcbfb99175247171446caca736ba42e5a150f08391805cf0ae086c80b8a3e`).
+(byte count: **8368**, SHA-256: `3b244cf14e8b39f07aff1321752d914562c35983293d18c6443de76868b6d38d`).
 
 Build the Claude-installable `.skill` archive from this repository:
 
@@ -88,8 +88,8 @@ The pack is [`skills/advance-reasoning-chain/SKILL.md`](skills/advance-reasoning
 
 | | |
 |---|---|
-| SHA-256 | `f56bcbfb99175247171446caca736ba42e5a150f08391805cf0ae086c80b8a3e` |
-| Bytes | 8096 |
+| SHA-256 | `3b244cf14e8b39f07aff1321752d914562c35983293d18c6443de76868b6d38d` |
+| Bytes | 8368 |
 | Trailing newline | yes |
 
 That hash identifies this file. The file is the reference.
@@ -100,7 +100,7 @@ Use [`skills/advance-reasoning-chain/SKILL.md`](skills/advance-reasoning-chain/S
 
 The workflow, the P / M / G scoring, and the output contract are in that file. One terminal line follows a finished answer: `NEXT_PROMPT` or `CHAIN_COMPLETE`. The Quality Test lists seven conditions, and all seven are in the file.
 
-This copy replaces the earlier 6426-byte file. The replacement adds an explicit active-goal sentence and a Minimal ARC Control Record frozen before scoring.
+This copy replaces the earlier 8096-byte file. The replacement tunes the YAML description for more reliable Claude triggering on concrete contexts (experiment plans, confounds, verification tasks) while preserving the full reasoning contract.
 
 ## License
 
