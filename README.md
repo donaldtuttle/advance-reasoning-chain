@@ -2,51 +2,118 @@
 
 ARC helps you decide whether another round of analysis is worth doing. It answers your request first, then proposes one follow-up that could change the outcome or explains why you can stop.
 
-For example, suppose a team wants to switch render settings after one faster run. The new run used half the samples and enabled denoising. ARC might end its review with this question.
+## Platforms
 
-> NEXT_PROMPT: With the sample count held fixed, how do render time and image quality compare with denoising on and off?
+| Platform | How to install ARC | How to use it |
+|---|---|---|
+| [ChatGPT](#chatgpt-and-codex) (OpenAI) | Create a [standalone skill](https://chatgpt.com/skills) or [import the plugin](#chatgpt-plugin). | Type `@` and select **Advance Reasoning Chain**. |
+| [Claude](#claude) (Anthropic) | Upload the skill ZIP to [Claude.ai](https://claude.ai/plugins) or [load the Claude Code plugin](#claude-code). | Ask Claude to use ARC or run `/arc:advance-reasoning-chain` with the plugin. |
+| [Grok](#grok) (xAI) | Save the instructions in [Grok Skills](https://grok.com/skills) or [install the folder in Grok Build](#grok-build). | Ask Grok to use ARC or run `/advance-reasoning-chain` in Grok Build. |
 
-If the only acceptance criterion was meeting a deadline and the result already passed, a useful ending might be shorter.
+All three use the same [SKILL.md](skills/advance-reasoning-chain/SKILL.md). Choose one method per app to avoid duplicate entries.
 
-> CHAIN_COMPLETE: The render finished before the agreed deadline, which satisfies the only acceptance criterion.
+## Get the files
 
-## Use with Claude Code
+- **For ChatGPT or Grok chat**, open [SKILL.md](skills/advance-reasoning-chain/SKILL.md) and select **Download raw file**.
+- **For ChatGPT plugins, Claude or local installs**, [download the repository ZIP](https://github.com/donaldtuttle/advance-reasoning-chain/archive/refs/heads/main.zip) and extract it.
 
-### Try it in one session
-
-From a local clone, load this repository as a plugin. The [Claude Code manifest](.claude-plugin/plugin.json) names the plugin `arc`.
+You can also clone the repository.
 
 ```sh
 git clone https://github.com/donaldtuttle/advance-reasoning-chain.git
 cd advance-reasoning-chain
+```
+
+Run setup commands from the folder containing [plugin.json](plugin.json). ChatGPT and Claude expect different ZIP layouts. Use the Python 3 command for your app below, then upload the ZIP it creates. On Windows, you can substitute `py` for `python`.
+
+## ChatGPT and Codex
+
+### ChatGPT skill
+
+1. Open **Plugins → Skills → Add → Create with chat** in [ChatGPT](https://chatgpt.com/skills).
+2. Attach [SKILL.md](skills/advance-reasoning-chain/SKILL.md) and ask ChatGPT to install it as a personal skill named `advance-reasoning-chain`, preserving the instructions.
+3. Check **Skills → Installed**. In a new chat, type `@` and select ARC.
+
+If your workspace limits skill creation, check [OpenAI’s skills guide](https://help.openai.com/en/articles/20001066-skills-in-chatgpt).
+
+### ChatGPT plugin
+
+The [existing ARC plugin](https://chatgpt.com/plugins/plugins_6ad24afe37548191a5bdba7d8d052705) is private. To build your own copy, package the [OpenAI manifest](plugin.json) and the `skills/` folder together.
+
+```sh
+python -m zipfile -c arc-chatgpt.zip plugin.json skills
+```
+
+On ChatGPT web, open [Plugins](https://chatgpt.com/plugins) → **Add ZIP file** and select `arc-chatgpt.zip`. This option depends on your account and [upload permissions](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt). Imported copies do not update automatically when this repository changes.
+
+### Codex
+
+Copy the [skill folder](skills/advance-reasoning-chain) into `~/.agents/skills/` for personal use or `.agents/skills/` in your project. Type `$advance-reasoning-chain` followed by your request. See [OpenAI’s local skills guide](https://learn.chatgpt.com/docs/build-skills).
+
+## Claude
+
+### Claude.ai
+
+1. Enable **Create and edit files** (also called **Code execution and file creation**) under **Settings → Capabilities**.
+2. Build the skill ZIP with the [included script](scripts/build_claude_skill.py).
+
+   ```sh
+   python scripts/build_claude_skill.py
+   ```
+
+3. In [Claude Plugins](https://claude.ai/plugins), choose **Add → Upload plugin** and select `dist/advance-reasoning-chain.zip`. If you see **Customize → Skills**, choose **+ → Create skill → Upload a skill** instead.
+4. Enable ARC and ask Claude to use **Advance Reasoning Chain** in a new chat.
+
+The script also writes an identical `.skill` file. Both archives contain only `advance-reasoning-chain/SKILL.md`. See [Anthropic’s upload guide](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
+
+### Claude Code
+
+If you already enabled ARC on Claude.ai, check `/skills` for a synced copy first. To try the [Claude Code plugin](.claude-plugin/plugin.json) for one session, run these commands from the repository root.
+
+```sh
 claude plugin validate .
 claude --plugin-dir .
 ```
 
-Inside Claude Code, invoke the skill directly.
+Inside Claude Code, invoke the plugin by name.
 
 ```text
 /arc:advance-reasoning-chain Review my plan and identify the one test most likely to change whether I proceed.
 ```
 
-### Keep it as a standalone skill
+For a standalone install, copy the [skill folder](skills/advance-reasoning-chain) into `~/.claude/skills/` for personal use or `.claude/skills/` in your project. Run `/advance-reasoning-chain` followed by your request. See Anthropic’s [skills](https://code.claude.com/docs/en/skills) and [plugin](https://code.claude.com/docs/en/plugins/create) guides.
 
-Copy the [skill folder](skills/advance-reasoning-chain) into one of these locations. If you already have a customized copy, compare it before replacing it.
+## Grok
 
-| Scope | Installed file |
-|---|---|
-| Personal | `~/.claude/skills/advance-reasoning-chain/SKILL.md` |
-| One project | `<project>/.claude/skills/advance-reasoning-chain/SKILL.md` |
+### Grok chat
 
-With a standalone installation, use `/advance-reasoning-chain` followed by your request. Pick one installation method to avoid duplicate entries. See Anthropic’s [skills guide](https://code.claude.com/docs/en/skills) and [plugin guide](https://code.claude.com/docs/en/plugins/create).
+1. Attach [SKILL.md](skills/advance-reasoning-chain/SKILL.md) to a Grok chat using **+**.
+2. Ask Grok to save the attached instructions as a reusable skill named `advance-reasoning-chain`. Review the saved instructions against the original file.
+3. Open [Grok Skills](https://grok.com/skills) to confirm it appears. In a new chat, ask Grok to use **Advance Reasoning Chain**.
 
-## Other platforms
+For one conversation, you can also paste the instructions with your request. See [Grok’s guide to creating skills](https://grok.com/news/grok-skills).
 
-**Claude.ai** · Run `python scripts/build_claude_skill.py` and upload `dist/advance-reasoning-chain.zip` under [Customize → Skills](https://claude.ai/customize/skills). The builder also writes the same archive as `dist/advance-reasoning-chain.skill`. Both contain just `advance-reasoning-chain/SKILL.md`.
+### Grok Build
 
-**ChatGPT** · The [root manifest](plugin.json) describes the skills-only plugin. The [private installation](https://chatgpt.com/plugins/plugins_6ad24afe37548191a5bdba7d8d052705) requires access to its owning account. GitHub changes do not automatically update that installation.
+1. In the Grok Build terminal, open `/skills` to check whether ARC is already available from a Codex or Claude Code installation.
+2. If it’s missing, copy the [skill folder](skills/advance-reasoning-chain) into `~/.grok/skills/` for personal use or `.grok/skills/` in your project.
+3. Start a new session and run `/advance-reasoning-chain` followed by your request.
 
-**Grok and other assistants** · Load the [canonical instructions](skills/advance-reasoning-chain/SKILL.md) where custom instructions are supported. A native Grok package has not been tested.
+These steps follow [Grok Build’s documentation](https://docs.grok.com/build/features/skills-plugins-marketplaces). Live testing of this ARC installation in Grok is still pending.
+
+## Try ARC
+
+Select ARC and send this request.
+
+> We halved the sample count and enabled denoising. One render finished faster. Can we credit denoising for the time saved?
+
+ARC should flag that two settings changed together. It might end with this question.
+
+> NEXT_PROMPT: With the sample count held fixed, how do render time and image quality compare with denoising on and off?
+
+If you only asked whether the render met its deadline and the recorded time settles the question, ARC can stop.
+
+> CHAIN_COMPLETE: The render finished before the agreed deadline, which satisfies the only acceptance criterion.
 
 ## How it works
 
@@ -73,7 +140,7 @@ python -m unittest discover -s tests -v
 python scripts/build_claude_skill.py
 ```
 
-A correctly formatted reply alone cannot establish that the assistant loaded the skill. For repeatable use, invoke the command explicitly. For automatic activation experiments, record actual invocation separately from output quality.
+A correctly formatted reply alone cannot establish that the assistant loaded the skill. For repeatable use, select ARC explicitly in the app or use its command in the terminal. For automatic activation experiments, record actual invocation separately from output quality.
 
 ## License
 
