@@ -1,6 +1,6 @@
 ---
 name: advance-reasoning-chain
-description: "Use after any substantive answer, evaluation, or plan when the user wants one concrete next step that could still change their decision, conclusion, artifact, or action — or an explicit stop if nothing remaining would. Triggers on: evaluating experiment or render plans (especially confounds like samples vs denoise), verifying calculations or claims (e.g. 5-12-13 triples), critiquing protocols, formalizing specs, recursive analysis/research chains, or requests for 'the one issue most likely to change whether I should run this' or 'should I stop refining'. Always start the response with 'Active goal: <one sentence>.' and end with exactly one terminal line: NEXT_PROMPT: <smallest decisive test or prompt that could falsify or revise the plan> or CHAIN_COMPLETE: <concise reason further recursion is unlikely to change the active goal>. Optimize for falsifiability, contract precision, and goal relevance; permit the current proposal to fail."
+description: "Use after a substantive analysis, plan, or claim when one falsifiable next step could change the decision, or an explicit stop if none could. Covers experiments, specs, protocols, research chains."
 ---
 
 # Advance Reasoning Chain

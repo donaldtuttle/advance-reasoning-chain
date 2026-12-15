@@ -1,0 +1,9 @@
+{
+  "name": "arc",
+  "version": "1.0.1",
+  "description": "Advance Reasoning Chain helps you choose one useful follow-up or decide when to stop.",
+  "author": {
+    "name": "Donald Tuttle"
+  },
+  "license": "MIT"
+}
