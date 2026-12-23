@@ -2,6 +2,22 @@
 
 ARC helps you decide whether another round of analysis is worth doing. It answers your request first, then proposes one follow-up that could change the outcome or explains why you can stop.
 
+## What is this?
+
+ARC is a set of instructions you can give your AI assistant. Ask about whatever you’re working on. After it answers, ARC looks for one question worth asking next. If you already have enough to act, it tells you why you can stop.
+
+## Why care?
+
+Sometimes one missing detail changes the advice. If you’re planning a trip, an early check-in might make an overnight flight worth taking. If you’re drafting an email, knowing what you want the reader to do can change the opening line. ARC helps you spot the detail that matters while you still have time to use it.
+
+## Try this
+
+Select ARC in your chat and paste this question.
+
+> I’m picking a place for dinner before a 7:30 show. My favorite restaurant is 25 minutes from the theater. There’s also a café next door to the theater. I’d like a relaxed dinner. Which would you pick?
+
+See whether the answer gives you a pick and spots a detail that could change it, such as what time you can sit down to eat. Then try adding “We can’t sit down until 6:45.” Does that settle the choice?
+
 ## Platforms
 
 | Platform | How to install ARC | How to use it |
