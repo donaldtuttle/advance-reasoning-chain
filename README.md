@@ -14,6 +14,10 @@ All three use the same [SKILL.md](skills/advance-reasoning-chain/SKILL.md). Choo
 
 ## Get the files
 
+**Does ARC need a plugin?** No. The standalone skill contains the full ARC workflow. A skill is a set of instructions the AI follows. A plugin bundles those same instructions with a manifest that tells the app the package name and version.
+
+Choose the **skill** if your app accepts skills or lets you attach `SKILL.md`. Choose the **ChatGPT plugin** if you use **Plugins → Add ZIP file**, or the **Claude Code plugin** if you want to load ARC with `--plugin-dir`. Both plugins are installation options for the same skill.
+
 Choose one package from [ARC v1.0.1](https://github.com/donaldtuttle/advance-reasoning-chain/releases/tag/v1.0.1).
 
 | Use ARC in | Download | Installation |
