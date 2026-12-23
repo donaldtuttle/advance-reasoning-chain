@@ -14,10 +14,15 @@ All three use the same [SKILL.md](skills/advance-reasoning-chain/SKILL.md). Choo
 
 ## Get the files
 
-- **For ChatGPT or Grok chat**, open [SKILL.md](skills/advance-reasoning-chain/SKILL.md) and select **Download raw file**.
-- **For ChatGPT plugins, Claude or local installs**, [download the repository ZIP](https://github.com/donaldtuttle/advance-reasoning-chain/archive/refs/heads/main.zip) and extract it.
+Choose one package from [ARC v1.0.1](https://github.com/donaldtuttle/advance-reasoning-chain/releases/tag/v1.0.1).
 
-You can also clone the repository.
+| Use ARC in | Download | Installation |
+|---|---|---|
+| Claude.ai, Codex, ChatGPT Skills or Grok | [arc-skill-1.0.1.zip](https://github.com/donaldtuttle/advance-reasoning-chain/releases/download/v1.0.1/arc-skill-1.0.1.zip) | Upload the ZIP to Claude.ai. For local installs, extract the skill folder. For ChatGPT Skills or Grok chat, attach its SKILL.md. |
+| ChatGPT Plugins | [arc-chatgpt-plugin-1.0.1.zip](https://github.com/donaldtuttle/advance-reasoning-chain/releases/download/v1.0.1/arc-chatgpt-plugin-1.0.1.zip) | Choose **Add ZIP file** and upload directly. |
+| Claude Code | [arc-claude-code-plugin-1.0.1.zip](https://github.com/donaldtuttle/advance-reasoning-chain/releases/download/v1.0.1/arc-claude-code-plugin-1.0.1.zip) | Extract into a folder and run `claude --plugin-dir .` from that folder. |
+
+To build from source, clone the repository.
 
 ```sh
 git clone https://github.com/donaldtuttle/advance-reasoning-chain.git
@@ -44,7 +49,7 @@ The [existing ARC plugin](https://chatgpt.com/plugins/plugins_6ad24afe37548191a5
 python -m zipfile -c arc-chatgpt.zip plugin.json skills
 ```
 
-On ChatGPT web, open [Plugins](https://chatgpt.com/plugins) → **Add ZIP file** and select `arc-chatgpt.zip`. This option depends on your account and [upload permissions](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt). Imported copies do not update automatically when this repository changes.
+On ChatGPT web, open [Plugins](https://chatgpt.com/plugins) → **Add ZIP file** and select the ChatGPT plugin ZIP. This option depends on your account and [upload permissions](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt). Imported copies do not update automatically when this repository changes.
 
 ### Codex
 
@@ -55,20 +60,20 @@ Copy the [skill folder](skills/advance-reasoning-chain) into `~/.agents/skills/`
 ### Claude.ai
 
 1. Enable **Create and edit files** (also called **Code execution and file creation**) under **Settings → Capabilities**.
-2. Build the skill ZIP with the [included script](scripts/build_claude_skill.py).
+2. Download the standalone ZIP above, or build a copy with the [included script](scripts/build_claude_skill.py).
 
    ```sh
    python scripts/build_claude_skill.py
    ```
 
-3. In [Claude Plugins](https://claude.ai/plugins), choose **Add → Upload plugin** and select `dist/advance-reasoning-chain.zip`. If you see **Customize → Skills**, choose **+ → Create skill → Upload a skill** instead.
+3. In [Claude Plugins](https://claude.ai/plugins), choose **Add → Upload plugin** and select your downloaded ZIP or `dist/advance-reasoning-chain.zip`. If you see **Customize → Skills**, choose **+ → Create skill → Upload a skill** instead.
 4. Enable ARC and ask Claude to use **Advance Reasoning Chain** in a new chat.
 
 The script also writes an identical `.skill` file. Both archives contain only `advance-reasoning-chain/SKILL.md`. See [Anthropic’s upload guide](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
 
 ### Claude Code
 
-If you already enabled ARC on Claude.ai, check `/skills` for a synced copy first. To try the [Claude Code plugin](.claude-plugin/plugin.json) for one session, run these commands from the repository root.
+If you already enabled ARC on Claude.ai, check `/skills` for a synced copy first. To try the [Claude Code plugin](.claude-plugin/plugin.json) for one session, run these commands from the extracted plugin folder or repository root.
 
 ```sh
 claude plugin validate .
