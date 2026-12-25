@@ -24,9 +24,34 @@ See whether the answer gives you a pick and spots a detail that could change it,
 |---|---|---|
 | [ChatGPT](#chatgpt-and-codex) (OpenAI) | Create a [standalone skill](https://chatgpt.com/skills) or [import the plugin](#chatgpt-plugin). | Type `@` and select **Advance Reasoning Chain**. |
 | [Claude](#claude) (Anthropic) | Upload the skill ZIP to [Claude.ai](https://claude.ai/plugins) or [load the Claude Code plugin](#claude-code). | Ask Claude to use ARC or run `/arc:advance-reasoning-chain` with the plugin. |
+| [Codex, Claude Code and Cursor](#install-from-the-terminal) | Run the skills.sh command for your agent. | Ask the agent to use `advance-reasoning-chain` with your request. |
 | [Grok](#grok) (xAI) | Save the instructions in [Grok Skills](https://grok.com/skills) or [install the folder in Grok Build](#grok-build). | Ask Grok to use ARC or run `/advance-reasoning-chain` in Grok Build. |
 
-All three use the same [SKILL.md](skills/advance-reasoning-chain/SKILL.md). Choose one method per app to avoid duplicate entries.
+All platforms use the same [SKILL.md](skills/advance-reasoning-chain/SKILL.md). Choose one method per app to avoid duplicate entries.
+
+## Install from the terminal
+
+Open a terminal in your project folder with Git and Node.js 22.20 or newer installed. Use the [skills.sh CLI](https://skills.sh/docs/cli) to install ARC from `main`.
+
+```sh
+npx skills add donaldtuttle/advance-reasoning-chain
+```
+
+To choose an agent explicitly, run the matching command instead.
+
+| Agent | Install in this project |
+|---|---|
+| Codex | `npx skills add donaldtuttle/advance-reasoning-chain --agent codex --project` |
+| Claude Code | `npx skills add donaldtuttle/advance-reasoning-chain --agent claude-code --project` |
+| Cursor | `npx skills add donaldtuttle/advance-reasoning-chain --agent cursor --project` |
+
+To install the exact **v1.0.1** release, use the tagged source.
+
+```sh
+npx skills add donaldtuttle/advance-reasoning-chain@v1.0.1 --skill advance-reasoning-chain
+```
+
+Look for `advance-reasoning-chain` in `npx skills list` for a project install or `npx skills list --global` for a personal install. Start a new session and try the [dinner example](#try-this).
 
 ## Get the files
 
