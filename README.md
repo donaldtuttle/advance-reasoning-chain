@@ -1,5 +1,7 @@
 # Advance Reasoning Chain (ARC)
 
+[![skills.sh](https://skills.sh/b/donaldtuttle/advance-reasoning-chain)](https://skills.sh/donaldtuttle/advance-reasoning-chain)
+
 ARC helps you decide whether another round of analysis is worth doing. It answers your request first, then proposes one follow-up that could change the outcome or explains why you can stop.
 
 ## What is this?
