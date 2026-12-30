@@ -1,0 +1,57 @@
+name: Publish ARC v1.1.0
+on:
+  push:
+    branches: [release/publish-arc-1.1.0]
+    paths: [.github/workflows/publish-arc.yml]
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'donaldtuttle/advance-reasoning-chain' && github.event.before == 'ec3e59a6a3f3fc245feac10376e0e86ea5a79d0b'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify the pinned archives, publish once and check all public downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TARGET: ec3e59a6a3f3fc245feac10376e0e86ea5a79d0b
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GH_REPO" = "donaldtuttle/advance-reasoning-chain"
+          cat > SHA256SUMS <<'HASHES'
+          99243516eec51910c1b71e44cf6b1e4381857eaea230cf2d09c5db9b125a7328  arc-chatgpt-plugin-1.1.0.zip
+          ab8027b07c03705d11b490477d2d949bfa50c20801a47177e06a1fb4fc96b31d  arc-claude-code-plugin-1.1.0.zip
+          f9d3adb4d324dc44214c97b5ae8d4b49907e48fd659141fb799afa5e3ac9f8a1  arc-skill-1.1.0.zip
+          HASHES
+          cat > notes.md <<'NOTES'
+          ARC 1.1.0 checks whether the assistant has finished each requested action before it proposes a follow-up or declares the work complete. For example, when you request a fresh test, an earlier pass alone is insufficient. If a prerequisite is missing, ARC tells the assistant to finish independent work and identify what remains blocked.
+
+          ### Choose one installer
+
+          - **arc-skill-1.1.0.zip** — Standalone skill for Claude.ai, Codex, ChatGPT Skills or Grok.
+          - **arc-chatgpt-plugin-1.1.0.zip** — Use Add ZIP file in ChatGPT Plugins.
+          - **arc-claude-code-plugin-1.1.0.zip** — Extract the archive and run `claude --plugin-dir .` from that directory.
+
+          All three contain the same skill and MIT license. [Installation instructions](https://github.com/donaldtuttle/advance-reasoning-chain/blob/v1.1.0/README.md#get-the-files)
+
+          ### Verification
+
+          All 12 repository tests passed. Both ARC 1.0.1 and 1.1.0 passed four offline scenarios covering execution, a missing prerequisite, a status-only request and recovery after a premature stop. These results do not establish an improvement in live model behavior.
+
+          [Changes since v1.0.1](https://github.com/donaldtuttle/advance-reasoning-chain/compare/v1.0.1...v1.1.0)
+          NOTES
+          for filename in arc-chatgpt-plugin-1.1.0.zip arc-claude-code-plugin-1.1.0.zip arc-skill-1.1.0.zip; do
+            gh api "repos/$GH_REPO/contents/packages/$filename?ref=$TARGET" --jq '.content' | base64 --decode > "$filename"
+          done
+          sha256sum --check SHA256SUMS
+          if ! gh release view v1.1.0 >/dev/null 2>&1; then
+            gh release create v1.1.0 arc-chatgpt-plugin-1.1.0.zip arc-claude-code-plugin-1.1.0.zip arc-skill-1.1.0.zip --target "$TARGET" --title 'ARC v1.1.0' --latest --notes-file notes.md
+          fi
+          test "$(gh api "repos/$GH_REPO/git/ref/tags/v1.1.0" --jq '.object.sha')" = "$TARGET"
+          mkdir downloaded
+          for filename in arc-chatgpt-plugin-1.1.0.zip arc-claude-code-plugin-1.1.0.zip arc-skill-1.1.0.zip; do
+            curl --fail --silent --show-error --location --retry 4 --retry-all-errors "https://github.com/$GH_REPO/releases/download/v1.1.0/$filename" --output "downloaded/$filename"
+          done
+          (cd downloaded && sha256sum --check ../SHA256SUMS)
