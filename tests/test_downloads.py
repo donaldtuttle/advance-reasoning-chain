@@ -27,8 +27,11 @@ class DownloadTests(unittest.TestCase):
         for kind, manifest in (("skill", None), ("chatgpt-plugin", "plugin.json"),
                                ("claude-code-plugin", ".claude-plugin/plugin.json")):
             with self.subTest(package=kind):
-                path = f"packages/arc-{kind}-{VERSION}.zip"
-                self.assertIn(f"/{path})", readme)
+                filename = f"arc-{kind}-{VERSION}.zip"
+                path = f"packages/{filename}"
+                url = ("https://github.com/donaldtuttle/advance-reasoning-chain"
+                       f"/releases/download/v{VERSION}/{filename}")
+                self.assertIn(f"[{filename}]({url})", readme)
                 if manifest:
                     expected = {member: member for member in (manifest, SKILL, "LICENSE")}
                 else:

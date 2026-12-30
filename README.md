@@ -47,10 +47,10 @@ To choose an agent explicitly, run the matching command instead.
 | Claude Code | `npx skills add donaldtuttle/advance-reasoning-chain --agent claude-code --project` |
 | Cursor | `npx skills add donaldtuttle/advance-reasoning-chain --agent cursor --project` |
 
-For the previous version only, use the archived **v1.0.1** tag.
+To install this exact release, use the **v1.1.0** tag.
 
 ```sh
-npx skills add donaldtuttle/advance-reasoning-chain@v1.0.1 --skill advance-reasoning-chain
+npx skills add donaldtuttle/advance-reasoning-chain@v1.1.0 --skill advance-reasoning-chain
 ```
 
 Look for `advance-reasoning-chain` in `npx skills list` for a project install or `npx skills list --global` for a personal install. Start a new session and try the [dinner example](#try-this).
@@ -61,13 +61,13 @@ Look for `advance-reasoning-chain` in `npx skills list` for a project install or
 
 Choose the **skill** if your app accepts skills or lets you attach `SKILL.md`. Choose the **ChatGPT plugin** if you use **Plugins → Add ZIP file**, or the **Claude Code plugin** if you want to load ARC with `--plugin-dir`. Both plugins are installation options for the same skill.
 
-Choose one **ARC 1.1.0** package below. The [older v1.0.1 release](https://github.com/donaldtuttle/advance-reasoning-chain/releases/tag/v1.0.1) remains available for comparison.
+Choose one package from [ARC v1.1.0](https://github.com/donaldtuttle/advance-reasoning-chain/releases/tag/v1.1.0). The [older v1.0.1 release](https://github.com/donaldtuttle/advance-reasoning-chain/releases/tag/v1.0.1) remains available for comparison.
 
 | Use ARC in | Download | Installation |
 |---|---|---|
-| Claude.ai, Codex, ChatGPT Skills or Grok | [arc-skill-1.1.0.zip](https://github.com/donaldtuttle/advance-reasoning-chain/raw/refs/heads/main/packages/arc-skill-1.1.0.zip) | Upload the ZIP to Claude.ai. For local installs, extract the skill folder. For ChatGPT Skills or Grok chat, attach its SKILL.md. |
-| ChatGPT Plugins | [arc-chatgpt-plugin-1.1.0.zip](https://github.com/donaldtuttle/advance-reasoning-chain/raw/refs/heads/main/packages/arc-chatgpt-plugin-1.1.0.zip) | Choose **Add ZIP file** and upload directly. |
-| Claude Code | [arc-claude-code-plugin-1.1.0.zip](https://github.com/donaldtuttle/advance-reasoning-chain/raw/refs/heads/main/packages/arc-claude-code-plugin-1.1.0.zip) | Extract into a folder and run `claude --plugin-dir .` from that folder. |
+| Claude.ai, Codex, ChatGPT Skills or Grok | [arc-skill-1.1.0.zip](https://github.com/donaldtuttle/advance-reasoning-chain/releases/download/v1.1.0/arc-skill-1.1.0.zip) | Upload the ZIP to Claude.ai. For local installs, extract the skill folder. For ChatGPT Skills or Grok chat, attach its SKILL.md. |
+| ChatGPT Plugins | [arc-chatgpt-plugin-1.1.0.zip](https://github.com/donaldtuttle/advance-reasoning-chain/releases/download/v1.1.0/arc-chatgpt-plugin-1.1.0.zip) | Choose **Add ZIP file** and upload directly. |
+| Claude Code | [arc-claude-code-plugin-1.1.0.zip](https://github.com/donaldtuttle/advance-reasoning-chain/releases/download/v1.1.0/arc-claude-code-plugin-1.1.0.zip) | Extract into a folder and run `claude --plugin-dir .` from that folder. |
 
 To build from source, clone the repository.
 
