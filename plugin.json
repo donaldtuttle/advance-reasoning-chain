@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "advance-reasoning-chain",
-  "version": "1.0.1",
-  "description": "Goal-bounded recursive reasoning with evidence discipline, explicit stopping, and decisive next prompts.",
+  "version": "1.1.0",
+  "description": "ARC checks the evidence for requested work before it suggests a follow-up or explains why you can stop.",
   "author": {
     "name": "Donald Tuttle"
   },
@@ -11,7 +11,7 @@
       "interface": {
         "displayName": "Advance Reasoning Chain",
         "shortDescription": "Goal-bounded reasoning",
-        "longDescription": "Apply ARC to research, analysis, critiques, and experiment design, producing a decisive next prompt only when it has material value.",
+        "longDescription": "Use ARC for research, analysis, and execution. It checks what was completed, identifies blockers, and continues available work before choosing a useful follow-up or stopping.",
         "developerName": "Donald Tuttle",
         "category": "Productivity",
         "capabilities": [],

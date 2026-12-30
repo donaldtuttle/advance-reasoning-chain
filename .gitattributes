@@ -1,1 +1,5 @@
 skills/advance-reasoning-chain/SKILL.md text eol=lf
+/plugin.json text eol=lf
+/.claude-plugin/plugin.json text eol=lf
+/LICENSE text eol=lf
+/packages/*.zip binary

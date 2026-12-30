@@ -2,11 +2,11 @@
 
 [![skills.sh](https://skills.sh/b/donaldtuttle/advance-reasoning-chain)](https://skills.sh/donaldtuttle/advance-reasoning-chain)
 
-ARC helps you decide whether another round of analysis is worth doing. It answers your request first, then proposes one follow-up that could change the outcome or explains why you can stop.
+ARC 1.1.0 helps an AI assistant check that it finished the work you requested before it suggests a follow-up or explains why you can stop.
 
 ## What is this?
 
-ARC is a set of instructions you can give your AI assistant. Ask about whatever you’re working on. After it answers, ARC looks for one question worth asking next. If you already have enough to act, it tells you why you can stop.
+ARC is a set of instructions for your AI assistant. When you ask it to do something, it checks the evidence for each requested step. When you ask for advice or a status report, it stays within that scope. Once the work is complete, it looks for one question that could change the outcome.
 
 ## Why care?
 
@@ -47,7 +47,7 @@ To choose an agent explicitly, run the matching command instead.
 | Claude Code | `npx skills add donaldtuttle/advance-reasoning-chain --agent claude-code --project` |
 | Cursor | `npx skills add donaldtuttle/advance-reasoning-chain --agent cursor --project` |
 
-To install the exact **v1.0.1** release, use the tagged source.
+For the previous version only, use the archived **v1.0.1** tag.
 
 ```sh
 npx skills add donaldtuttle/advance-reasoning-chain@v1.0.1 --skill advance-reasoning-chain
@@ -61,13 +61,13 @@ Look for `advance-reasoning-chain` in `npx skills list` for a project install or
 
 Choose the **skill** if your app accepts skills or lets you attach `SKILL.md`. Choose the **ChatGPT plugin** if you use **Plugins → Add ZIP file**, or the **Claude Code plugin** if you want to load ARC with `--plugin-dir`. Both plugins are installation options for the same skill.
 
-Choose one package from [ARC v1.0.1](https://github.com/donaldtuttle/advance-reasoning-chain/releases/tag/v1.0.1).
+Choose one **ARC 1.1.0** package below. The [older v1.0.1 release](https://github.com/donaldtuttle/advance-reasoning-chain/releases/tag/v1.0.1) remains available for comparison.
 
 | Use ARC in | Download | Installation |
 |---|---|---|
-| Claude.ai, Codex, ChatGPT Skills or Grok | [arc-skill-1.0.1.zip](https://github.com/donaldtuttle/advance-reasoning-chain/releases/download/v1.0.1/arc-skill-1.0.1.zip) | Upload the ZIP to Claude.ai. For local installs, extract the skill folder. For ChatGPT Skills or Grok chat, attach its SKILL.md. |
-| ChatGPT Plugins | [arc-chatgpt-plugin-1.0.1.zip](https://github.com/donaldtuttle/advance-reasoning-chain/releases/download/v1.0.1/arc-chatgpt-plugin-1.0.1.zip) | Choose **Add ZIP file** and upload directly. |
-| Claude Code | [arc-claude-code-plugin-1.0.1.zip](https://github.com/donaldtuttle/advance-reasoning-chain/releases/download/v1.0.1/arc-claude-code-plugin-1.0.1.zip) | Extract into a folder and run `claude --plugin-dir .` from that folder. |
+| Claude.ai, Codex, ChatGPT Skills or Grok | [arc-skill-1.1.0.zip](https://github.com/donaldtuttle/advance-reasoning-chain/raw/refs/heads/main/packages/arc-skill-1.1.0.zip) | Upload the ZIP to Claude.ai. For local installs, extract the skill folder. For ChatGPT Skills or Grok chat, attach its SKILL.md. |
+| ChatGPT Plugins | [arc-chatgpt-plugin-1.1.0.zip](https://github.com/donaldtuttle/advance-reasoning-chain/raw/refs/heads/main/packages/arc-chatgpt-plugin-1.1.0.zip) | Choose **Add ZIP file** and upload directly. |
+| Claude Code | [arc-claude-code-plugin-1.1.0.zip](https://github.com/donaldtuttle/advance-reasoning-chain/raw/refs/heads/main/packages/arc-claude-code-plugin-1.1.0.zip) | Extract into a folder and run `claude --plugin-dir .` from that folder. |
 
 To build from source, clone the repository.
 
@@ -169,30 +169,32 @@ If you only asked whether the render met its deadline and the recorded time sett
 
 ## How it works
 
-ARC starts with an `Active goal:` sentence and completes the answer. It evaluates possible follow-ups against the claims and evidence in that answer. A follow-up must be worth the effort and capable of materially changing the outcome. ARC ranks qualifying options by goal value, then by the estimated probability and magnitude of a change. It ends with exactly one line beginning with `NEXT_PROMPT:` or `CHAIN_COMPLETE:`.
+ARC starts with an `Active goal:` sentence. The [execution completion gate](docs/WORKFLOW.md) checks each requested action against current evidence. For example, if you ask for a fresh test, a prior pass is only background. ARC should run the test and check the result. If a file is missing, it should finish independent work, identify the missing file and leave the task open.
+
+Once the work is complete, ARC evaluates possible follow-ups against the claims and evidence in the answer. A follow-up must be worth the effort and capable of materially changing the outcome. ARC ranks qualifying options by goal value, then by the estimated probability and magnitude of a change. A finished answer normally ends with `NEXT_PROMPT:` or `CHAIN_COMPLETE:`. A blocked task can end with a request for the missing prerequisite or a plain blocker report. Explicit output constraints take precedence.
 
 The [skill file](skills/advance-reasoning-chain/SKILL.md) contains the workflow, P/M/G scoring, Minimal ARC Control Record and output contract. See the [decision](examples/decision_framed.md) and [exploration](examples/exploratory_framed.md) examples. The related [ARC-CEB-1.0](https://github.com/donaldtuttle/ARC-CEB-1.0) and [ARC40D-CORE](https://github.com/donaldtuttle/ARC40D-CORE) projects are maintained separately.
 
 ## Verification and scope
 
-Version 1.0.1 uses a 196-character description that omits example test cases and output templates. The instruction body is byte-identical to the [previous revision](https://github.com/donaldtuttle/advance-reasoning-chain/blob/f9d076e618c6c314797365810f5b948a603e1d69/skills/advance-reasoning-chain/SKILL.md).
+The execution check in 1.1.0 precedes optional follow-up scoring. The scoring rules, tie-breakers and control record are unchanged from 1.0.1.
 
 | Check | Evidence |
 |---|---|
-| Canonical file | 7,615 bytes, UTF-8 with LF and a trailing newline |
-| SHA-256 | `d316f2dc3bd092244236a68ad0b2aa55f8456a6e3aa920c59bb89fb9e3b85d26` |
-| Skill metadata | Passed Anthropic’s [quick validator](https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/scripts/quick_validate.py) |
-| Local tests | Check the archive contents, manifest metadata and structure of sample answers |
-| Live behavior | Automatic activation and the usefulness of follow-ups remain open evaluation questions |
+| Canonical file | 10,406 bytes, UTF-8 with LF and a trailing newline |
+| SHA-256 | `fcce926e2ff7b568534ca8b537df054f17edb076c1f4fbb7976a07ff9574e365` |
+| Local tests | Check skill metadata, manifests, download contents and ordinary answer formatting |
+| ARC-OBS-001 | Both versions passed 4/4 fresh offline scenarios on December 29, 2026. The original premature stop failed the evidence check. |
 
-Run the local checks and rebuild the archives with Python 3 and its standard library.
+The paired exercise covered a fresh diagnostic, a missing input, a status-only question and resuming after a premature stop. Each version ran once per scenario in a separate assistant session with a simulated backend. The tie does not establish a lower failure rate or verify automatic activation in any app. The local tests below check the package and formatting only.
+
+Run the checks with Python 3 and its standard library.
 
 ```sh
 python -m unittest discover -s tests -v
-python scripts/build_claude_skill.py
 ```
 
-A correctly formatted reply alone cannot establish that the assistant loaded the skill. For repeatable use, select ARC explicitly in the app or use its command in the terminal. For automatic activation experiments, record actual invocation separately from output quality.
+To rebuild the three downloads in `packages/` from the canonical skill, public manifests and license, run `python scripts/build_packages.py`. For a skill-only archive in `dist/`, run `python scripts/build_claude_skill.py`.
 
 ## License
 
